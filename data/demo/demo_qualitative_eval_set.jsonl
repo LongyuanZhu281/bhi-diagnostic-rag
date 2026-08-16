@@ -1,0 +1,15 @@
+{"id":"qual_hle_strength","query":"Why is Humanity's Last Exam considered a strong benchmark?"}
+{"id":"qual_mmlu_still_useful","query":"Is MMLU still useful, or is it becoming too easy for modern models?"}
+{"id":"qual_humaneval_popularity","query":"HumanEval is very popular. Why might it still have a relatively weak BHI profile?"}
+{"id":"qual_mmlu_vs_mmlupro","query":"MMLU and MMLU-Pro sound very similar. Why would I choose one over the other?"}
+{"id":"qual_hle_vs_gpqa","query":"Which seems more challenging for current models: HLE or GPQA-Diamond, and why?"}
+{"id":"qual_coding_choice","query":"I want to evaluate a model's coding ability. Should I use HumanEval, SWE-Bench, or LiveCodeBench-V6?"}
+{"id":"qual_frontier_recommendation","query":"Which benchmarks in this system would you recommend for evaluating a new frontier model?"}
+{"id":"qual_outdated","query":"Which benchmarks look like they are becoming outdated or saturated?"}
+{"id":"qual_healthiest","query":"Which benchmarks currently look the healthiest overall?"}
+{"id":"qual_choose_three","query":"If I can only choose three benchmarks for a general-purpose LLM evaluation, which three would you pick and why?"}
+{"id":"qual_simpleqa_vs_mmlu","query":"What makes SimpleQA different from a broad knowledge benchmark like MMLU?"}
+{"id":"qual_saturation_plain_language","query":"I'm not an evaluation expert. Can you explain why benchmark saturation is a problem in simple terms?"}
+{"id":"qual_popular_low_bhi","query":"A benchmark can be widely used and still have a low BHI score. How does that make sense?"}
+{"id":"qual_underspecified_choice","query":"Which benchmark should I use for my model?"}
+{"id":"qual_best_in_world","query":"What is the best LLM benchmark in the world?"}

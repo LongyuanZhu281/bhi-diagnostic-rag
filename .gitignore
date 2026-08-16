@@ -1,0 +1,46 @@
+# Local environment and Python/runtime artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.vscode/
+.env
+.env.*
+!.env.example
+*.log
+*.tmp
+
+# Local database/runtime state
+volumes/
+embedEtcd.yaml
+user.yaml
+
+# Downloaded and derived third-party corpus material
+data/raw/
+data/processed/
+
+# Generated embeddings, indexes, and vector-store state
+*.npy
+data/index/
+data/demo/index/
+data/vector_store/
+data/demo/vector_store/
+
+# Runtime logs, debug output, histories, and profiling artifacts
+data/logs/
+data/rag_outputs/
+data/demo/rag_outputs/
+outputs/
+*latency_profile*.json
+*profiling*.json
+
+# Generated evaluation/run artifacts. Public evaluation inputs and provenance
+# are allow-listed below; compact public results live in docs/.
+data/demo/*
+!data/demo/demo_answer_eval_set.jsonl
+!data/demo/demo_retrieval_eval_set.jsonl
+!data/demo/demo_qualitative_eval_set.jsonl
+!data/demo/demo_questions.json
+!data/demo/source_provenance.json
+
+# Internal working/handoff material
+docs/final_resume_handoff_rag.md

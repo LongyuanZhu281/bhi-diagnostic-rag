@@ -1,0 +1,12 @@
+{
+  "ok": true,
+  "query": "Why is Humanity's Last Exam considered a strong benchmark?",
+  "answer": "Conclusion: Humanity's Last Exam is considered a strong benchmark because it addresses the saturation of existing evaluations by providing expert-level, multi-modal questions that effectively discriminate between state-of-the-art model capabilities [E1][E3][E4]\n\n- It was designed to overcome the limitations of popular benchmarks like MMLU, where models have achieved over 90% accuracy, thereby restoring the ability to precisely measure frontier AI capabilities[E1][E3]\n\n- The benchmark consists of 2,500 challenging, original questions across dozens of subjects, developed by global subject-matter experts to ensure high difficulty and unambiguous verification[E2][E3]\n\n- BHI metrics indicate strong capability discrimination and anti-saturation properties, confirming that the benchmark remains challenging and can effectively separate model performance levels[E4]\n\n## Sources\n\n- [E1] Humanity's Last Exam (paper, methodology, page 4)\n- [E3] Humanity's Last Exam (paper, evaluation_protocol, page 4)\n- [E4] BHI structured metrics (bhi_structured_card, bhi_metrics)\n- [E2] Humanity's Last Exam GitHub README (github_readme, dataset_usage)",
+  "sources": [
+    {"evidence_id": "E1", "benchmark_name": "Humanity's Last Exam", "source_title": "Humanity's Last Exam", "source_url": "https://arxiv.org/pdf/2501.14249", "doc_type": "paper", "category": "methodology", "page": 4},
+    {"evidence_id": "E3", "benchmark_name": "Humanity's Last Exam", "source_title": "Humanity's Last Exam", "source_url": "https://arxiv.org/pdf/2501.14249", "doc_type": "paper", "category": "evaluation_protocol", "page": 4},
+    {"evidence_id": "E4", "benchmark_name": "Humanity's Last Exam", "source_title": "BHI structured metrics", "source_url": null, "doc_type": "bhi_structured_card", "category": "bhi_metrics", "page": null},
+    {"evidence_id": "E2", "benchmark_name": "Humanity's Last Exam", "source_title": "Humanity's Last Exam GitHub README", "source_url": "https://github.com/centerforaisafety/hle", "doc_type": "github_readme", "category": "dataset_usage", "page": null}
+  ],
+  "meta": {"request_id": "static-demo-hle-strength", "model": "Qwen/Qwen3.6-27B", "latency_ms": 33521.245, "status": "success"}
+}

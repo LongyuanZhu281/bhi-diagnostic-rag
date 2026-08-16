@@ -1,0 +1,230 @@
+version: 1
+corpus_policy: descriptive_documentation_only
+benchmarks:
+  - benchmark_name: "Humanity's Last Exam"
+    benchmark_slug: humanitys_last_exam
+    aliases: [HLE, Humanitys Last Exam]
+    demo_group: frontier
+    paper_url: https://arxiv.org/pdf/2501.14249
+    official_repo_url: https://github.com/centerforaisafety/hle
+    sources:
+      - {doc_type: paper, source_title: "Humanity's Last Exam", url_field: paper_url, filename: paper.pdf, source_scope: benchmark_paper}
+      - {doc_type: github_readme, source_title: "Humanity's Last Exam GitHub README", url_field: official_repo_url, filename: github_readme.md, source_scope: official_benchmark_documentation}
+
+  - benchmark_name: SimpleQA
+    benchmark_slug: simpleqa
+    aliases: [Simple QA]
+    demo_group: frontier
+    paper_url: https://arxiv.org/pdf/2411.04368
+    official_repo_url: https://github.com/openai/simple-evals
+    official_page_url: https://openai.com/index/introducing-simpleqa/
+    sources:
+      - {doc_type: paper, source_title: "SimpleQA: Measuring short-form factuality in large language models", url_field: paper_url, filename: paper.pdf, source_scope: benchmark_paper}
+      - {doc_type: github_readme, source_title: "OpenAI Simple Evals README", url_field: official_repo_url, filename: github_readme.md, source_scope: reference_implementation_documentation}
+      - {doc_type: project_page, source_title: "Introducing SimpleQA", url_field: official_page_url, filename: official_page.md, source_scope: official_benchmark_page}
+
+  - benchmark_name: BrowseComp
+    benchmark_slug: browsecomp
+    aliases: [Browse Comp]
+    demo_group: frontier
+    paper_url: https://arxiv.org/pdf/2504.12516
+    official_repo_url: https://github.com/openai/simple-evals
+    official_page_url: https://openai.com/index/browsecomp/
+    sources:
+      - {doc_type: paper, source_title: "BrowseComp: A Simple Yet Challenging Benchmark for Browsing Agents", url_field: paper_url, filename: paper.pdf, source_scope: benchmark_paper}
+      - {doc_type: github_readme, source_title: "OpenAI Simple Evals README", url_field: official_repo_url, filename: github_readme.md, source_scope: reference_implementation_documentation}
+      - {doc_type: project_page, source_title: BrowseComp, url_field: official_page_url, filename: official_page.md, source_scope: official_benchmark_page}
+
+  - benchmark_name: ARC-AGI-2
+    benchmark_slug: arc_agi_2
+    aliases: [ARC AGI 2]
+    demo_group: frontier
+    paper_url: https://arxiv.org/pdf/2505.11831
+    official_repo_url: https://github.com/arcprize/ARC-AGI-2
+    sources:
+      - {doc_type: paper, source_title: "ARC-AGI-2: A New Challenge for Frontier AI Reasoning Systems", url_field: paper_url, filename: paper.pdf, source_scope: benchmark_paper}
+      - {doc_type: github_readme, source_title: "ARC-AGI-2 GitHub README", url_field: official_repo_url, filename: github_readme.md, source_scope: official_benchmark_documentation}
+
+  - benchmark_name: LiveCodeBench-V6
+    benchmark_slug: livecodebench_v6
+    aliases: [LiveCodeBench V6]
+    demo_group: frontier
+    paper_url: https://arxiv.org/pdf/2403.07974
+    official_repo_url: https://github.com/LiveCodeBench/LiveCodeBench
+    source_scope: family_paper
+    notes: "The BHI identity is LiveCodeBench-V6; the paper describes the LiveCodeBench family, not V6 alone."
+    sources:
+      - {doc_type: paper, source_title: "LiveCodeBench: Holistic and Contamination Free Evaluation of Large Language Models for Code", url_field: paper_url, filename: paper.pdf, source_scope: family_paper}
+      - {doc_type: github_readme, source_title: "LiveCodeBench GitHub README", url_field: official_repo_url, filename: github_readme.md, source_scope: official_family_documentation}
+
+  - benchmark_name: ZeroBench
+    benchmark_slug: zerobench
+    aliases: [Zero Bench]
+    demo_group: frontier
+    paper_url: https://arxiv.org/pdf/2502.09696
+    official_repo_url: https://github.com/jonathan-roberts1/zerobench
+    sources:
+      - {doc_type: paper, source_title: "ZeroBench: An Impossible Visual Benchmark for Contemporary Large Multimodal Models", url_field: paper_url, filename: paper.pdf, source_scope: benchmark_paper}
+      - {doc_type: github_readme, source_title: "ZeroBench GitHub README", url_field: official_repo_url, filename: github_readme.md, source_scope: official_benchmark_documentation}
+
+  - benchmark_name: SWE-Bench
+    benchmark_slug: swe_bench
+    aliases: [SWE Bench, SWE-bench]
+    demo_group: frontier
+    paper_url: https://arxiv.org/pdf/2310.06770
+    official_repo_url: https://github.com/SWE-bench/SWE-bench
+    sources:
+      - {doc_type: paper, source_title: "SWE-bench: Can Language Models Resolve Real-World GitHub Issues?", url_field: paper_url, filename: paper.pdf, source_scope: benchmark_paper}
+      - {doc_type: github_readme, source_title: "SWE-bench GitHub README", url_field: official_repo_url, filename: github_readme.md, source_scope: official_benchmark_documentation}
+
+  - benchmark_name: GPQA-Diamond
+    benchmark_slug: gpqa_diamond
+    aliases: [GPQA Diamond]
+    demo_group: contrast
+    paper_url: https://arxiv.org/pdf/2311.12022
+    official_repo_url: https://github.com/idavidrein/gpqa
+    dataset_card_url: https://huggingface.co/datasets/idavidrein/gpqa
+    source_scope: parent_benchmark_paper
+    notes: "GPQA-Diamond is a GPQA subset; retain the distinct BHI identity and treat the paper as parent-benchmark documentation."
+    sources:
+      - {doc_type: paper, source_title: "GPQA: A Graduate-Level Google-Proof Q&A Benchmark", url_field: paper_url, filename: paper.pdf, source_scope: parent_benchmark_paper}
+      - {doc_type: github_readme, source_title: "GPQA GitHub README", url_field: official_repo_url, filename: github_readme.md, source_scope: parent_benchmark_documentation}
+      - {doc_type: dataset_card, source_title: "GPQA Hugging Face dataset card", url_field: dataset_card_url, filename: dataset_card.md, source_scope: parent_benchmark_documentation}
+
+  - benchmark_name: MMLU-Pro
+    benchmark_slug: mmlu_pro
+    aliases: [MMLU Pro]
+    demo_group: contrast
+    paper_url: https://arxiv.org/pdf/2406.01574
+    official_repo_url: https://github.com/TIGER-AI-Lab/MMLU-Pro
+    dataset_card_url: https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro
+    sources:
+      - {doc_type: paper, source_title: "MMLU-Pro: A More Robust and Challenging Multi-Task Language Understanding Benchmark", url_field: paper_url, filename: paper.pdf, source_scope: benchmark_paper}
+      - {doc_type: github_readme, source_title: "MMLU-Pro GitHub README", url_field: official_repo_url, filename: github_readme.md, source_scope: official_benchmark_documentation}
+      - {doc_type: dataset_card, source_title: "MMLU-Pro Hugging Face dataset card", url_field: dataset_card_url, filename: dataset_card.md, source_scope: descriptive_dataset_card}
+
+  - benchmark_name: HealthBench
+    benchmark_slug: healthbench
+    aliases: [Health Bench]
+    demo_group: contrast
+    paper_url: https://arxiv.org/pdf/2505.08775
+    official_repo_url: https://github.com/openai/simple-evals
+    official_page_url: https://openai.com/index/healthbench/
+    notes: "Descriptive documentation only; raw HealthBench examples and questions are excluded."
+    sources:
+      - {doc_type: paper, source_title: "HealthBench: Evaluating Large Language Models Towards Improved Human Health", url_field: paper_url, filename: paper.pdf, source_scope: benchmark_paper}
+      - {doc_type: github_readme, source_title: "OpenAI Simple Evals README", url_field: official_repo_url, filename: github_readme.md, source_scope: reference_implementation_documentation}
+      - {doc_type: project_page, source_title: HealthBench, url_field: official_page_url, filename: official_page.md, source_scope: official_benchmark_page}
+
+  - benchmark_name: MathVista
+    benchmark_slug: mathvista
+    aliases: [Math Vista]
+    demo_group: contrast
+    paper_url: https://arxiv.org/pdf/2310.02255
+    official_repo_url: https://github.com/lupantech/MathVista
+    dataset_card_url: https://huggingface.co/datasets/AI4Math/MathVista
+    notes: "Descriptive documentation only; image/question rows are excluded."
+    sources:
+      - {doc_type: paper, source_title: "MathVista: Evaluating Mathematical Reasoning of Foundation Models in Visual Contexts", url_field: paper_url, filename: paper.pdf, source_scope: benchmark_paper}
+      - {doc_type: github_readme, source_title: "MathVista GitHub README", url_field: official_repo_url, filename: github_readme.md, source_scope: official_benchmark_documentation}
+      - {doc_type: dataset_card, source_title: "MathVista Hugging Face dataset card", url_field: dataset_card_url, filename: dataset_card.md, source_scope: descriptive_dataset_card}
+
+  - benchmark_name: LongBench-v2
+    benchmark_slug: longbench_v2
+    aliases: [LongBench v2, LongBench-V2]
+    demo_group: contrast
+    paper_url: https://arxiv.org/pdf/2412.15204
+    official_repo_url: https://github.com/THUDM/LongBench
+    dataset_card_url: https://huggingface.co/datasets/THUDM/LongBench-v2
+    notes: "Descriptive documentation only; benchmark examples are excluded."
+    sources:
+      - {doc_type: paper, source_title: "LongBench v2: Towards Deeper Understanding and Reasoning on Realistic Long-context Multitasks", url_field: paper_url, filename: paper.pdf, source_scope: benchmark_paper}
+      - {doc_type: github_readme, source_title: "LongBench GitHub README", url_field: official_repo_url, filename: github_readme.md, source_scope: official_family_documentation}
+      - {doc_type: dataset_card, source_title: "LongBench-v2 Hugging Face dataset card", url_field: dataset_card_url, filename: dataset_card.md, source_scope: descriptive_dataset_card}
+
+  - benchmark_name: IFEval
+    benchmark_slug: ifeval
+    aliases: [IF Eval]
+    demo_group: contrast
+    paper_url: https://arxiv.org/pdf/2311.07911
+    official_repo_url: https://github.com/google-research/google-research/tree/master/instruction_following_eval
+    sources:
+      - {doc_type: paper, source_title: "Instruction-Following Evaluation for Large Language Models", url_field: paper_url, filename: paper.pdf, source_scope: benchmark_paper}
+      - {doc_type: github_readme, source_title: "IFEval implementation README", url_field: official_repo_url, filename: github_readme.md, source_scope: official_implementation_documentation}
+
+  - benchmark_name: HumanEval
+    benchmark_slug: humaneval
+    aliases: [Human Eval]
+    demo_group: saturated_legacy
+    paper_url: https://arxiv.org/pdf/2107.03374
+    official_repo_url: https://github.com/openai/human-eval
+    notes: "Descriptive documentation only; task examples are excluded."
+    sources:
+      - {doc_type: paper, source_title: "Evaluating Large Language Models Trained on Code", url_field: paper_url, filename: paper.pdf, source_scope: benchmark_paper}
+      - {doc_type: github_readme, source_title: "HumanEval GitHub README", url_field: official_repo_url, filename: github_readme.md, source_scope: official_benchmark_documentation}
+
+  - benchmark_name: MBPP
+    benchmark_slug: mbpp
+    aliases: [Mostly Basic Python Problems]
+    demo_group: saturated_legacy
+    paper_url: https://arxiv.org/pdf/2108.07732
+    official_repo_url: https://github.com/google-research/google-research/tree/master/mbpp
+    notes: "Descriptive documentation only; benchmark task examples are excluded."
+    sources:
+      - {doc_type: paper, source_title: "Program Synthesis with Large Language Models", url_field: paper_url, filename: paper.pdf, source_scope: benchmark_paper}
+      - {doc_type: github_readme, source_title: "MBPP official README", url_field: official_repo_url, filename: github_readme.md, source_scope: official_benchmark_documentation}
+
+  - benchmark_name: GSM8K
+    benchmark_slug: gsm8k
+    aliases: [GSM 8K]
+    demo_group: saturated_legacy
+    paper_url: https://arxiv.org/pdf/2110.14168
+    official_repo_url: https://github.com/openai/grade-school-math
+    notes: "Descriptive documentation only; benchmark question examples are excluded."
+    sources:
+      - {doc_type: paper, source_title: "Training Verifiers to Solve Math Word Problems", url_field: paper_url, filename: paper.pdf, source_scope: benchmark_paper}
+      - {doc_type: github_readme, source_title: "OpenAI Grade School Math GitHub README", url_field: official_repo_url, filename: github_readme.md, source_scope: official_benchmark_documentation}
+
+  - benchmark_name: MMLU
+    benchmark_slug: mmlu
+    aliases: [Massive Multitask Language Understanding]
+    demo_group: saturated_legacy
+    paper_url: https://arxiv.org/pdf/2009.03300
+    official_repo_url: https://github.com/hendrycks/test
+    notes: "Descriptive documentation only; benchmark question data is excluded."
+    sources:
+      - {doc_type: paper, source_title: "Measuring Massive Multitask Language Understanding", url_field: paper_url, filename: paper.pdf, source_scope: benchmark_paper}
+      - {doc_type: github_readme, source_title: "MMLU GitHub README", url_field: official_repo_url, filename: github_readme.md, source_scope: official_benchmark_documentation}
+
+  - benchmark_name: HellaSwag
+    benchmark_slug: hellaswag
+    aliases: [Hella Swag]
+    demo_group: saturated_legacy
+    paper_url: https://arxiv.org/pdf/1905.07830
+    official_repo_url: https://github.com/rowanz/hellaswag
+    notes: "Descriptive documentation only; benchmark examples are excluded."
+    sources:
+      - {doc_type: paper, source_title: "HellaSwag: Can a Machine Really Finish Your Sentence?", url_field: paper_url, filename: paper.pdf, source_scope: benchmark_paper}
+      - {doc_type: github_readme, source_title: "HellaSwag GitHub README", url_field: official_repo_url, filename: github_readme.md, source_scope: official_benchmark_documentation}
+
+  - benchmark_name: C-Eval
+    benchmark_slug: c_eval
+    aliases: [CEval, C Eval]
+    demo_group: saturated_legacy
+    paper_url: https://arxiv.org/pdf/2305.08322
+    official_repo_url: https://github.com/hkust-nlp/ceval
+    notes: "Descriptive documentation only; benchmark questions are excluded."
+    sources:
+      - {doc_type: paper, source_title: "C-Eval: A Multi-Level Multi-Discipline Chinese Evaluation Suite for Foundation Models", url_field: paper_url, filename: paper.pdf, source_scope: benchmark_paper}
+      - {doc_type: github_readme, source_title: "C-Eval GitHub README", url_field: official_repo_url, filename: github_readme.md, source_scope: official_benchmark_documentation}
+
+  - benchmark_name: ARC-Challenge
+    benchmark_slug: arc_challenge
+    aliases: [ARC Challenge]
+    demo_group: saturated_legacy
+    paper_url: https://arxiv.org/pdf/1803.05457
+    dataset_card_url: https://huggingface.co/datasets/allenai/ai2_arc
+    notes: "This is the AI2 science-question benchmark, distinct from the ARC-AGI family; question rows are excluded."
+    sources:
+      - {doc_type: paper, source_title: "Think you have Solved Question Answering? Try ARC, the AI2 Reasoning Challenge", url_field: paper_url, filename: paper.pdf, source_scope: benchmark_paper}
+      - {doc_type: dataset_card, source_title: "AI2 ARC Hugging Face dataset card", url_field: dataset_card_url, filename: dataset_card.md, source_scope: descriptive_dataset_card}

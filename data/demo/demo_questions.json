@@ -1,0 +1,54 @@
+{
+  "gating": false,
+  "purpose": "public demo candidates",
+  "questions": [
+    {
+      "id": "demo_01",
+      "question": "HLE 为什么 BHI 得分高？"
+    },
+    {
+      "id": "demo_02",
+      "question": "ZeroBench 为什么 anti-saturation 很高，但整体影响力有限？"
+    },
+    {
+      "id": "demo_03",
+      "question": "MMLU-Pro 为什么比 MMLU 更适合评估现在的大模型？"
+    },
+    {
+      "id": "demo_04",
+      "question": "LiveCodeBench-V6 和 HumanEval 最大的区别是什么？"
+    },
+    {
+      "id": "demo_05",
+      "question": "SWE-Bench 和 HumanEval 分别测什么能力？"
+    },
+    {
+      "id": "demo_06",
+      "question": "ARC-AGI-2 和 ARC-Challenge 是同一种 benchmark 吗？"
+    },
+    {
+      "id": "demo_07",
+      "question": "为什么 GSM8K 很有名，但现在 BHI 较低？"
+    },
+    {
+      "id": "demo_08",
+      "question": "GPQA-Diamond 为什么适合测专家级科学推理？"
+    },
+    {
+      "id": "demo_09",
+      "question": "HealthBench 是怎么评价医疗回答的？"
+    },
+    {
+      "id": "demo_10",
+      "question": "LongBench-v2 为什么不仅仅是在测 context window 长度？"
+    },
+    {
+      "id": "demo_11",
+      "question": "MathVista 同时考察了哪些能力？"
+    },
+    {
+      "id": "demo_12",
+      "question": "IFEval 如何把 instruction following 变成可验证的评测？"
+    }
+  ]
+}

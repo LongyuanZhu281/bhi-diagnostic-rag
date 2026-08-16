@@ -1,0 +1,119 @@
+project:
+  output_dir: data/demo/rag_outputs
+  runs_dir: data/demo/rag_outputs/runs
+
+paths:
+  demo_benchmarks_path: config/demo_benchmarks.yaml
+  bhi_dir: data/bhi
+  processed_dir: data/processed
+  index_dir: data/demo/index
+  parsed_documents_path: data/processed/parsed_documents.jsonl
+  chunks_path: data/processed/chunks.jsonl
+  embeddings_path: data/demo/index/qwen3_chunk_embeddings.npy
+  chunk_embeddings_path: data/demo/index/qwen3_chunk_embeddings.npy
+  chunk_index_path: data/demo/index/qwen3_chunk_index.jsonl
+  embedding_config_path: data/demo/index/qwen3_embedding_build_report.json
+  embedding_checkpoint_path: data/demo/index/qwen3_chunk_embeddings.partial.npy
+  embedding_progress_path: data/demo/index/qwen3_embedding_progress.json
+  latest_prompt_path: data/demo/rag_outputs/latest_prompt.md
+  latest_retrieval_path: data/demo/rag_outputs/latest_retrieval.json
+  latest_answer_path: data/demo/rag_outputs/latest_answer.md
+  latest_generation_log_path: data/demo/rag_outputs/latest_generation.json
+
+embedding:
+  backend: siliconflow
+  model_name: Qwen/Qwen3-Embedding-8B
+  dimension: 4096
+  batch_size: 16
+  normalize: true
+  instruction_strategy: none
+  connect_timeout: 10
+  read_timeout: 90
+  max_retries: 3
+  backoff_base_seconds: 1
+  max_backoff_seconds: 8
+
+retrieval:
+  dense_backend: milvus
+  mode: hybrid
+  fusion_mode: rrf
+  candidate_k: 40
+  default_top_k_single: 8
+  default_top_k_comparison: 12
+  default_top_k_general: 6
+  default_top_k_vector: 5
+  default_show_chars: 900
+  force_bhi_card: true
+
+reranker:
+  backend: local_hf
+  model_name: Qwen/Qwen3-Reranker-8B
+  local_model_name: BAAI/bge-reranker-base
+  batch_size: 8
+  max_length: 512
+  max_document_chars: 12000
+  truncation_policy: head_tail
+  # SiliconFlow's rerank endpoint has no native instruction field. Use
+  # query_prefix to prepend this task description to the query, or none.
+  instruction_strategy: query_prefix
+  instruction: >-
+    Rank evidence chunks for answering benchmark-health diagnostic questions.
+    Prefer direct benchmark-specific evidence, BHI metric cards, methodology,
+    evaluation protocol, results, dataset usage, and primary-source citations.
+  connect_timeout: 10
+  read_timeout: 90
+  max_retries: 3
+  backoff_base_seconds: 1
+  max_backoff_seconds: 8
+
+generation:
+  backend: siliconflow
+  model_name: Qwen/Qwen3.6-27B
+  local_model_name: Qwen/Qwen2.5-1.5B-Instruct
+  temperature: 0.0
+  top_p: 0.8
+  stream: false
+  response_format: json_object
+  # SiliconFlow-native top-level control, live-verified for Qwen3.6-27B.
+  send_enable_thinking: true
+  enable_thinking: false
+  connect_timeout: 10
+  read_timeout: 180
+  max_retries: 3
+  backoff_base_seconds: 1
+  max_backoff_seconds: 8
+  max_input_tokens: 12000
+  default_max_new_tokens: 900
+  comparison_max_new_tokens: 1200
+  backend_max_new_tokens:
+    siliconflow:
+      default_max_new_tokens: 2048
+      comparison_max_new_tokens: 3072
+  multi_metric_max_new_tokens: 1100
+  single_metric_max_new_tokens: 900
+  torch_dtype_cuda: float16
+  torch_dtype_cpu: float32
+
+chunking:
+  max_chars: 1600
+  overlap_chars: 250
+  min_chars: 80
+
+outputs:
+  save_latest: true
+  save_history: true
+
+vector_store:
+  backend: milvus
+  milvus:
+    uri: http://127.0.0.1:19530
+    token: null
+    collection_name: bhi_chunks_qwen3_demo
+    metric_type: COSINE
+    index_type: FLAT
+    primary_field: id
+    vector_field: vector
+    batch_size: 128
+    max_text_chars: 12000
+    expected_dimension: 4096
+    build_report_path: data/demo/vector_store/milvus/build_report.json

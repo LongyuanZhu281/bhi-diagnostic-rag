@@ -1,0 +1,78 @@
+project:
+  output_dir: data/rag_outputs
+  runs_dir: data/rag_outputs/runs
+
+paths:
+  bhi_dir: data/bhi
+  processed_dir: data/processed
+  index_dir: data/index
+  parsed_documents_path: data/processed/parsed_documents.jsonl
+  chunks_path: data/processed/chunks.jsonl
+  embeddings_path: data/index/chunk_embeddings.npy
+  chunk_index_path: data/index/chunk_index.jsonl
+  embedding_config_path: data/index/embedding_config.json
+  latest_prompt_path: data/rag_outputs/latest_prompt.md
+  latest_retrieval_path: data/rag_outputs/latest_retrieval.json
+  latest_answer_path: data/rag_outputs/latest_answer.md
+  latest_generation_log_path: data/rag_outputs/latest_generation.json
+
+embedding:
+  model_name: intfloat/multilingual-e5-small
+  batch_size: 32
+  max_length: 512
+
+retrieval:
+  dense_backend: milvus
+  mode: hybrid
+  fusion_mode: rrf
+  candidate_k: 40
+
+  default_top_k_single: 8
+  default_top_k_comparison: 12
+  default_top_k_general: 6
+  default_top_k_vector: 5
+  default_show_chars: 900
+  force_bhi_card: true
+
+generation:
+  backend: local_hf
+  model_name: Qwen/Qwen2.5-1.5B-Instruct
+  temperature: 0.0
+  top_p: 0.8
+  response_format: json_object
+  send_enable_thinking: false
+  max_input_tokens: 12000
+  default_max_new_tokens: 900
+  comparison_max_new_tokens: 1200
+  multi_metric_max_new_tokens: 1100
+  single_metric_max_new_tokens: 900
+  torch_dtype_cuda: float16
+  torch_dtype_cpu: float32
+
+chunking:
+  max_chars: 1600
+  overlap_chars: 250
+  min_chars: 80
+
+outputs:
+  save_latest: true
+  save_history: true
+
+vector_store:
+  backend: milvus
+
+  milvus:
+    uri: http://127.0.0.1:19530
+    token: null
+    collection_name: bhi_chunks
+
+    metric_type: COSINE
+    index_type: FLAT
+
+    primary_field: id
+    vector_field: vector
+
+    batch_size: 128
+    max_text_chars: 12000
+
+    build_report_path: data/vector_store/milvus/build_report.json

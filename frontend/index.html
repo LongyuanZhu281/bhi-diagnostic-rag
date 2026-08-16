@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Evidence-grounded intelligence for evaluating and comparing LLM benchmarks.">
+  <title>BHI Benchmark Diagnostic</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#query-input">Skip to benchmark question</a>
+
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#top" aria-label="BHI Benchmark Diagnostic home">
+        <span class="brand-mark" aria-hidden="true">BHI</span>
+        <span>Benchmark Diagnostic</span>
+      </a>
+      <span class="header-label">Evidence-grounded benchmark intelligence</span>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero shell" aria-labelledby="page-title">
+      <p class="eyebrow">Benchmark intelligence for model evaluation</p>
+      <h1 id="page-title">BHI Benchmark Diagnostic</h1>
+      <p class="subtitle">Evidence-grounded intelligence for LLM benchmarks</p>
+      <p class="hero-copy">
+        Understand and compare benchmarks, inspect their BHI health profiles, and choose evidence that fits your evaluation goal.
+      </p>
+    </section>
+
+    <section class="query-section shell" aria-labelledby="ask-heading">
+      <div class="query-panel">
+        <div class="section-heading-row">
+          <div>
+            <p class="section-kicker">Ask the benchmark assistant</p>
+            <h2 id="ask-heading">What would you like to evaluate?</h2>
+          </div>
+          <span class="keyboard-hint">Ctrl / ⌘ + Enter</span>
+        </div>
+
+        <form id="query-form" novalidate>
+          <label class="sr-only" for="query-input">Benchmark question</label>
+          <textarea
+            id="query-input"
+            name="query"
+            rows="4"
+            maxlength="500"
+            required
+            aria-describedby="query-help character-count"
+            placeholder="Ask why a benchmark is strong, compare two benchmarks, or find the right benchmark for your model."
+          ></textarea>
+          <div class="query-actions">
+            <span id="query-help" class="input-help">Questions are answered from benchmark papers, official documentation, and BHI evidence.</span>
+            <div class="submit-group">
+              <span id="character-count" class="character-count" aria-live="polite">0 / 500</span>
+              <button id="ask-button" class="primary-button" type="submit">Ask</button>
+            </div>
+          </div>
+        </form>
+
+        <div class="examples" aria-labelledby="examples-heading">
+          <div class="examples-heading-row">
+            <h3 id="examples-heading">Try an example</h3>
+            <span id="static-demo-label" class="static-demo-label" hidden>Static demo &middot; Precomputed outputs from the full RAG pipeline</span>
+          </div>
+          <p id="static-demo-note" class="static-demo-note" hidden>These examples were generated and validated by the full RAG system. Run locally for arbitrary live queries.</p>
+          <div class="example-list">
+            <button class="example-chip" type="button">Why is Humanity's Last Exam considered a strong benchmark?</button>
+            <button class="example-chip" type="button">MMLU and MMLU-Pro sound very similar. Why would I choose one over the other?</button>
+            <button class="example-chip" type="button">I want to evaluate a model's coding ability. Should I use HumanEval, SWE-Bench, or LiveCodeBench-V6?</button>
+            <button class="example-chip" type="button">Which benchmarks look like they are becoming outdated or saturated?</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="response-region" class="response-region shell" aria-label="Benchmark assistant response">
+      <div id="loading-state" class="state-card loading-state" role="status" aria-live="polite" hidden>
+        <span class="loading-indicator" aria-hidden="true"></span>
+        <div>
+          <strong id="loading-message">Searching benchmark evidence...</strong>
+          <span>This may take a little while for a grounded answer.</span>
+        </div>
+      </div>
+
+      <div id="error-state" class="state-card error-state" role="alert" hidden>
+        <div>
+          <strong>We couldn't complete that request.</strong>
+          <p id="error-message"></p>
+        </div>
+        <button id="retry-button" class="secondary-button" type="button">Retry</button>
+      </div>
+
+      <article id="answer-section" class="answer-layout" aria-labelledby="answer-heading" hidden>
+        <section class="answer-card">
+          <div class="answer-header">
+            <div>
+              <p class="section-kicker">Grounded response</p>
+              <h2 id="answer-heading">Answer</h2>
+            </div>
+            <span class="evidence-badge">Cited evidence</span>
+          </div>
+          <div id="answer-content" class="answer-content"></div>
+          <p id="answer-meta" class="answer-meta"></p>
+        </section>
+
+        <aside class="sources-panel" aria-labelledby="sources-heading">
+          <div class="sources-heading-row">
+            <div>
+              <p class="section-kicker">Evidence used</p>
+              <h2 id="sources-heading">Sources</h2>
+            </div>
+            <span id="source-count" class="source-count"></span>
+          </div>
+          <div id="source-list" class="source-list"></div>
+        </aside>
+      </article>
+    </section>
+
+    <section class="how-it-works shell" aria-labelledby="how-heading">
+      <div class="how-card">
+        <div class="how-copy">
+          <p class="section-kicker">Transparent by design</p>
+          <h2 id="how-heading">How it works</h2>
+          <p>Answers are grounded in original benchmark papers, official documentation, and structured BHI metrics.</p>
+        </div>
+        <ol class="process-list" aria-label="Answer generation process">
+          <li><span>01</span>Hybrid Retrieval</li>
+          <li><span>02</span>Cross-Encoder Reranking</li>
+          <li><span>03</span>Grounded Generation</li>
+          <li><span>04</span>Citation Validation</li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>BHI Benchmark Diagnostic</span>
+      <nav aria-label="Project links">
+        <!-- Add the public repository and project/about URLs when available. -->
+        <span>GitHub link coming soon</span>
+        <span>Project overview coming soon</span>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

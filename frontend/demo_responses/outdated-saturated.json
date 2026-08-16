@@ -1,0 +1,13 @@
+{
+  "ok": true,
+  "query": "Which benchmarks look like they are becoming outdated or saturated?",
+  "answer": "Conclusion: ARC-Challenge, HellaSwag, and GSM8K appear to be the most saturated or outdated benchmarks based on their low Anti-Saturation Scores [E1][E2][E3]\n\n- ARC-Challenge exhibits the lowest Anti-Saturation Score among the evaluated benchmarks, indicating it is highly saturated and offers little discrimination between current model capabilities[E1]\n\n- HellaSwag and GSM8K also show relatively low Anti-Saturation Scores, suggesting that these benchmarks are becoming less effective at distinguishing model performance as capabilities improve[E2][E3]\n\n- In contrast, benchmarks like GPQA-Diamond and HumanEval maintain higher Anti-Saturation Scores, implying they remain more challenging and less saturated compared to the older benchmarks[E7][E8]\n\n## Sources\n\n- [E1] BHI structured metrics (bhi_structured_card, bhi_metrics)\n- [E2] BHI structured metrics (bhi_structured_card, bhi_metrics)\n- [E3] BHI structured metrics (bhi_structured_card, bhi_metrics)\n- [E7] BHI structured metrics (bhi_structured_card, bhi_metrics)\n- [E8] BHI structured metrics (bhi_structured_card, bhi_metrics)",
+  "sources": [
+    {"evidence_id": "E1", "benchmark_name": "ARC-Challenge", "source_title": "BHI structured metrics", "source_url": null, "doc_type": "bhi_structured_card", "category": "bhi_metrics", "page": null},
+    {"evidence_id": "E2", "benchmark_name": "HellaSwag", "source_title": "BHI structured metrics", "source_url": null, "doc_type": "bhi_structured_card", "category": "bhi_metrics", "page": null},
+    {"evidence_id": "E3", "benchmark_name": "GSM8K", "source_title": "BHI structured metrics", "source_url": null, "doc_type": "bhi_structured_card", "category": "bhi_metrics", "page": null},
+    {"evidence_id": "E7", "benchmark_name": "GPQA-Diamond", "source_title": "BHI structured metrics", "source_url": null, "doc_type": "bhi_structured_card", "category": "bhi_metrics", "page": null},
+    {"evidence_id": "E8", "benchmark_name": "HumanEval", "source_title": "BHI structured metrics", "source_url": null, "doc_type": "bhi_structured_card", "category": "bhi_metrics", "page": null}
+  ],
+  "meta": {"request_id": "static-demo-outdated-saturated", "model": "Qwen/Qwen3.6-27B", "latency_ms": 9691.5, "status": "success"}
+}
