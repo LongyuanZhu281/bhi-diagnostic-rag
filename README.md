@@ -2,8 +2,7 @@
 
 An evidence-grounded RAG system for understanding, comparing, and selecting LLM benchmarks using structured Benchmark Health Index (BHI) metrics, original papers, and official documentation.
 
-**Static demo:** TODO — add the GitHub Pages URL after deployment  
-**Repository:** TODO — add the public repository URL after publication
+**[Live Demo](https://longyuanzhu281.github.io/bhi-diagnostic-rag/)** · **[GitHub Repository](https://github.com/LongyuanZhu281/bhi-diagnostic-rag)**
 
 ## Product preview
 
